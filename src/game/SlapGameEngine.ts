@@ -363,7 +363,7 @@ export class SlapGameEngine {
     this.levelCoinsEarned = 0;
     this.successfulSlaps = 0;
     this.wrongSlaps = 0;
-    this.targetGoal = 10 * level;
+    this.targetGoal = Math.min(80, 10 * level);
     this.levelDone = false;
     this.levelCompletePendingTimer = 0;
     this.nearbyTarget = null;
