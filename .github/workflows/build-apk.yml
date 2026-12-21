@@ -26,13 +26,13 @@ jobs:
           java-version: '21'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build web app
         run: npm run build
 
       - name: Install Capacitor packages
-        run: npm install @capacitor/core @capacitor/cli @capacitor/android
+        run: npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
 
       - name: Add Android platform (if missing)
         run: |
