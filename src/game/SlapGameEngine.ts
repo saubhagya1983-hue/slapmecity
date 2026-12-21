@@ -126,6 +126,7 @@ export class SlapGameEngine {
   private playerShadow!: THREE.Mesh;
   private targetRing!: THREE.Mesh;
   private targetRingMat!: THREE.MeshBasicMaterial;
+  private guideArrow!: THREE.Mesh;
   private outcomeSuccessTex!: THREE.CanvasTexture;
   private outcomePenaltyTex!: THREE.CanvasTexture;
 
@@ -334,6 +335,17 @@ export class SlapGameEngine {
     this.targetRing.rotation.x = -Math.PI / 2;
     this.targetRing.visible = false;
     this.scene.add(this.targetRing);
+const arrowGeo = new THREE.ConeGeometry(0.32, 0.9, 8);
+arrowGeo.rotateX(Math.PI / 2);
+const arrowMat = new THREE.MeshStandardMaterial({
+  color: 0xff2e88,
+  emissive: 0xff1493,
+  emissiveIntensity: 0.7,
+  roughness: 0.25,
+});
+this.guideArrow = new THREE.Mesh(arrowGeo, arrowMat);
+this.guideArrow.visible = false;
+this.scene.add(this.guideArrow);
 
     this.outcomeSuccessTex = createOutcomeLabelTexture('+100 COINS!', '#16a34a');
     this.outcomePenaltyTex = createOutcomeLabelTexture('-200 PENALTY!', '#dc2626');
@@ -643,6 +655,38 @@ export class SlapGameEngine {
 
       if (!this.isPaused) {
         this.update(dt);
+          if (this.world && !this.levelDone) {
+    let nearest: THREE.Vector3 | null = null;
+    let minDistSq = Infinity;
+
+    for (const ped of this.world.pedestrians) {
+      if (ped.labelType !== 'SLAP_ME' || ped.slapped) continue;
+      const dx = ped.position.x - this.playerPos.x;
+      const dz = ped.position.z - this.playerPos.z;
+      const distSq = dx * dx + dz * dz;
+      if (distSq < minDistSq) {
+        minDistSq = distSq;
+        nearest = ped.position;
+      }
+    }
+
+    if (nearest && minDistSq > 9) {
+      const dx = nearest.x - this.playerPos.x;
+      const dz = nearest.z - this.playerPos.z;
+      const angle = Math.atan2(dx, dz);
+
+      this.guideArrow.position.set(
+        this.playerPos.x + Math.sin(angle) * 1.1,
+        this.playerPos.y + 2.6,
+        this.playerPos.z + Math.cos(angle) * 1.1
+      );
+      this.guideArrow.rotation.y = angle;
+      this.guideArrow.visible = true;
+    } else {
+      this.guideArrow.visible = false;
+    }
+  }
+
       } else {
         // Gentle idle showcase orbit when menu is open behind canvas
         this.camYaw += dt * 0.12;
