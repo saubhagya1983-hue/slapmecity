@@ -714,7 +714,7 @@ export function buildCityWorld(
     { x: 58, z: -15.5, yaw: -Math.PI / 2, vType: 'bicycle', seated: true },
   ];
 
-  const targetGoal = 10 * level; // Level 1 = 10, Level 2 = 20, Level N = 10*N
+  const targetGoal = Math.min(80, 10 * level);
   const doNotSlapCount = Math.min(65, 6 + level * 5);
 
   let slapTargetsSpawned = 0;
