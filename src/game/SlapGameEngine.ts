@@ -335,7 +335,7 @@ export class SlapGameEngine {
     this.targetRing.rotation.x = -Math.PI / 2;
     this.targetRing.visible = false;
     this.scene.add(this.targetRing);
-const arrowGeo = new THREE.ConeGeometry(0.32, 0.9, 8);
+const arrowGeo = new THREE.ConeGeometry(0.18, 0.5, 8);
 arrowGeo.rotateX(Math.PI / 2);
 const arrowMat = new THREE.MeshStandardMaterial({
   color: 0xff2e88,
