@@ -42,7 +42,6 @@ export const GameHud: React.FC<GameHudProps> = ({
     <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-3 sm:p-5">
       {/* Top HUD Row */}
       <div className="flex flex-wrap items-start justify-between gap-1.5 sm:gap-4">
-      <div className="flex items-start justify-between gap-2 sm:gap-4">
         {/* Top-Left: Level, City & Target Progress */}
         <div className="pointer-events-auto bg-slate-950/85 border border-white/15 rounded-xl px-3.5 py-2.5 shadow-xl min-w-[175px] sm:min-w-[230px]">
           <div className="flex items-baseline justify-between gap-3">
