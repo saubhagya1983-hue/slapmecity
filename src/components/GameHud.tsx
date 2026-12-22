@@ -41,6 +41,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   return (
     <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-3 sm:p-5">
       {/* Top HUD Row */}
+      <div className="flex flex-wrap items-start justify-between gap-1.5 sm:gap-4">
       <div className="flex items-start justify-between gap-2 sm:gap-4">
         {/* Top-Left: Level, City & Target Progress */}
         <div className="pointer-events-auto bg-slate-950/85 border border-white/15 rounded-xl px-3.5 py-2.5 shadow-xl min-w-[175px] sm:min-w-[230px]">
@@ -115,26 +116,26 @@ export const GameHud: React.FC<GameHudProps> = ({
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute sound' : 'Enable sound'}
-            className="w-11 h-11 rounded-xl bg-slate-950/85 border border-white/15 text-slate-100 hover:bg-slate-900 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950/85 border border-white/15 text-slate-100 hover:bg-slate-900 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
           >
-            {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5 text-slate-400" />}
+            {soundEnabled ? <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" /> : <VolumeX className="w-5 h-5 text-slate-400" />}
           </button>
 
           <button
             type="button"
             onClick={onPause}
             aria-label="Pause game"
-            className="w-11 h-11 rounded-xl bg-slate-950/85 border border-white/15 text-slate-100 hover:bg-slate-900 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950/85 border border-white/15 text-slate-100 hover:bg-slate-900 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
           >
-            <Pause className="w-5 h-5" />
+            <Pause className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
                   <button
           type="button"
           onClick={onExit}
           aria-label="Exit game"
-          className="w-11 h-11 rounded-xl bg-rose-950/90 border border-rose-400/40 flex items-center justify-center text-rose-200 hover:bg-rose-900 active:scale-95 transition"
+          className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-rose-950/90 border border-rose-400/40 flex items-center justify-center text-rose-200 hover:bg-rose-900 active:scale-95 transition"
         >
-          <LogOut className="w-5 h-5" />
+          <LogOut className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
         </div>
       </div>
