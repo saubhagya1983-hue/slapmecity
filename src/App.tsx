@@ -293,7 +293,7 @@ export default function App() {
           onToggleSound={handleToggleSound}
           onPause={handlePause}
                     onExit={() => {
-            if (window.confirm('Game bata bahira niskine ho?')) {
+            if (window.confirm('Exit to Main Menu?')) {
               setMode('menu');
             }
           }}
