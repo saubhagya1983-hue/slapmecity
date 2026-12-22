@@ -292,6 +292,11 @@ export default function App() {
           soundEnabled={saveData.settings.soundEnabled}
           onToggleSound={handleToggleSound}
           onPause={handlePause}
+                    onExit={() => {
+            if (window.confirm('Game bata bahira niskine ho?')) {
+              setMode('menu');
+            }
+          }}
           onJoystickChange={(x, y) => engineRef.current?.setJoystickInput(x, y)}
           onRunChange={(running) => engineRef.current?.setRunPressed(running)}
           onSlap={() => engineRef.current?.triggerSlap()}
